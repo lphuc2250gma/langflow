@@ -136,7 +136,7 @@ def _build_output_function(
         if isinstance(result, Data):
             return result.data
         if isinstance(result, pd.DataFrame):
-            return result
+            return serialize(result)
         # removing the model_dump() call here because it is not serializable
         return serialize(result)
 
@@ -191,7 +191,7 @@ def _build_output_async_function(
         if isinstance(result, Data):
             return result.data
         if isinstance(result, pd.DataFrame):
-            return result
+            return serialize(result)
         # removing the model_dump() call here because it is not serializable
         return serialize(result)
 
